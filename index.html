@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AGRO FORTE • Futuro Sustentável</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --green:#00ff88;
+    --dark:#07140c;
+    --light:#dfffe9;
+    --glass:rgba(255,255,255,0.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:
+    radial-gradient(circle at top left,#103b1d,#07140c 40%),
+    linear-gradient(to bottom,#0b2011,#08140d);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===================== */
+/* NAVBAR */
+/* ===================== */
+
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    padding:20px 8%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(12px);
+    background:rgba(0,0,0,0.2);
+    z-index:999;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:700;
+    color:var(--green);
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:var(--green);
+}
+
+/* ===================== */
+/* HERO */
+/* ===================== */
+
+.hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:120px 10%;
+    position:relative;
+}
+
+.hero-content{
+    max-width:1000px;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:5rem;
+    margin-bottom:25px;
+    line-height:1.1;
+    animation:glow 4s infinite alternate;
+}
+
+.hero span{
+    color:var(--green);
+}
+
+.hero p{
+    font-size:1.3rem;
+    line-height:1.9;
+    color:#d9ffe4;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px #00ff88;
+    }
+    to{
+        text-shadow:0 0 35px #00ff88;
+    }
+}
+
+/* ===================== */
+/* BUTTONS */
+/* ===================== */
+
+.buttons{
+    margin-top:40px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:16px 38px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:600;
+    transition:.4s;
+}
+
+.primary{
+    background:var(--green);
+    color:#062010;
+}
+
+.secondary{
+    background:transparent;
+    border:2px solid var(--green);
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-5px) scale(1.05);
+}
+
+/* ===================== */
+/* SECTION */
+/* ===================== */
+
+section{
+    padding:100px 10%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.section-title h2{
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#c6ffd8;
+}
+
+/* ===================== */
+/* CARDS */
+/* ===================== */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:var(--glass);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:25px;
+    padding:35px;
+    backdrop-filter:blur(12px);
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:5px;
+    background:linear-gradient(to right,#00ff88,#88ffcc);
+    top:0;
+    left:0;
+}
+
+.card:hover{
+    transform:translateY(-12px);
+    box-shadow:0 0 25px rgba(0,255,136,0.3);
+}
+
+.card h3{
+    color:var(--green);
+    margin-bottom:15px;
+}
+
+.card p{
+    line-height:1.8;
+    color:#e7fff0;
+}
+
+/* ===================== */
+/* DASHBOARD */
+/* ===================== */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.metric{
+    background:rgba(255,255,255,0.05);
+    border-radius:20px;
+    padding:30px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.metric h3{
+    font-size:3rem;
+    color:var(--green);
+}
+
+.progress{
+    width:100%;
+    height:12px;
+    background:#173321;
+    border-radius:30px;
+    margin-top:20px;
+    overflow:hidden;
+}
+
+.progress span{
+    display:block;
+    height:100%;
+    width:0%;
+    background:linear-gradient(to right,#00ff88,#aaffcc);
+    border-radius:30px;
+    transition:2s;
+}
+
+/* ===================== */
+/* TIMELINE */
+/* ===================== */
+
+.timeline{
+    margin-top:50px;
+    position:relative;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:50%;
+    width:4px;
+    background:var(--green);
+    top:0;
+    bottom:0;
+}
+
+.timeline-item{
+    width:50%;
+    padding:30px;
+    position:relative;
+}
+
+.timeline-item:nth-child(odd){
+    left:0;
+    text-align:right;
+}
+
+.timeline-item:nth-child(even){
+    left:50%;
+}
+
+.timeline-box{
+    background:rgba(255,255,255,0.07);
+    padding:25px;
+    border-radius:20px;
+}
+
+/* ===================== */
+/* FOOTER */
+/* ===================== */
+
+footer{
+    padding:60px;
+    text-align:center;
+    background:#040d08;
+    margin-top:100px;
+}
+
+footer h2{
+    color:var(--green);
+}
+
+/* ===================== */
+/* PARTICLES */
+/* ===================== */
+
+canvas{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+}
+
+/* ===================== */
+/* RESPONSIVE */
+/* ===================== */
+
+@media(max-width:900px){
+
+    .hero h1{
+        font-size:3rem;
+    }
+
+    .timeline::before{
+        left:20px;
+    }
+
+    .timeline-item{
+        width:100%;
+        padding-left:60px;
+        padding-right:0;
+        left:0 !important;
+        text-align:left !important;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">🌱 AGRO FORTE</div>
+
+    <ul>
+        <li><a href="#">Início</a></li>
+        <li><a href="#">Tecnologia</a></li>
+        <li><a href="#">Sustentabilidade</a></li>
+        <li><a href="#">Produção</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+            Agro Forte <span>Futuro Sustentável</span>
+        </h1>
+
+        <p>
+            O equilíbrio entre produção agrícola e preservação ambiental exige
+            inteligência artificial, energia renovável, gestão hídrica e inovação sustentável.
+            O agro moderno conecta produtividade, natureza e tecnologia para garantir
+            segurança alimentar sem destruir o planeta.
+        </p>
+
+        <div class="buttons">
+            <button class="btn primary" onclick="alerta()">
+                Explorar Futuro
+            </button>
+
+            <button class="btn secondary">
+                Ver Tecnologias
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- CARDS -->
+<section>
+
+    <div class="section-title">
+        <h2>Tecnologias Sustentáveis</h2>
+        <p>Produção eficiente com preservação ambiental</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>🚜 Agricultura Inteligente</h3>
+            <p>
+                Sensores monitoram o solo em tempo real,
+                drones analisam plantações e algoritmos otimizam recursos.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>💧 Gestão da Água</h3>
+            <p>
+                Irrigação inteligente reduz desperdícios
+                e preserva nascentes e rios.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>⚡ Energia Renovável</h3>
+            <p>
+                Painéis solares e biomassa diminuem
+                emissões de carbono no campo.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🌳 Proteção Ambiental</h3>
+            <p>
+                Integração floresta-lavoura-pecuária
+                protege o ecossistema e aumenta produtividade.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- DASHBOARD -->
+<section>
+
+    <div class="section-title">
+        <h2>Indicadores Sustentáveis</h2>
+        <p>Eficiência ambiental do agro moderno</p>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="metric">
+            <h3 id="m1">0%</h3>
+            <p>Produção Sustentável</p>
+
+            <div class="progress">
+                <span id="p1"></span>
+            </div>
+        </div>
+
+        <div class="metric">
+            <h3 id="m2">0%</h3>
+            <p>Economia de Água</p>
+
+            <div class="progress">
+                <span id="p2"></span>
+            </div>
+        </div>
+
+        <div class="metric">
+            <h3 id="m3">0%</h3>
+            <p>Redução de Carbono</p>
+
+            <div class="progress">
+                <span id="p3"></span>
+            </div>
+        </div>
+
+        <div class="metric">
+            <h3 id="m4">0%</h3>
+            <p>Energia Limpa</p>
+
+            <div class="progress">
+                <span id="p4"></span>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TIMELINE -->
+<section>
+
+    <div class="section-title">
+        <h2>Evolução do Agro</h2>
+        <p>Transformação sustentável ao longo do tempo</p>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item">
+            <div class="timeline-box">
+                <h3>2025</h3>
+                <p>Automação agrícola e drones inteligentes.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-box">
+                <h3>2030</h3>
+                <p>Fazendas movidas por energia renovável.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-box">
+                <h3>2040</h3>
+                <p>IA controlando irrigação e produtividade global.</p>
+            </div>
+        </div>
+
+        <div class="timeline-item">
+            <div class="timeline-box">
+                <h3>2050</h3>
+                <p>Produção neutra em carbono e preservação total.</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h2>🌱 AGRO FORTE</h2>
+
+    <p>
+        Tecnologia • Produção • Natureza • Sustentabilidade
+    </p>
+
+</footer>
+
+<script>
+
+/* ========================= */
+/* ALERTA */
+/* ========================= */
+
+function alerta(){
+    alert("O futuro sustentável depende do equilíbrio entre produção agrícola e preservação ambiental.");
+}
+
+/* ========================= */
+/* CONTADORES */
+/* ========================= */
+
+function contador(id, valorFinal){
+
+    let valor = 0;
+
+    const elemento = document.getElementById(id);
+
+    const intervalo = setInterval(() => {
+
+        valor++;
+
+        elemento.innerHTML = valor + "%";
+
+        if(valor >= valorFinal){
+            clearInterval(intervalo);
+        }
+
+    },20);
+
+}
+
+contador("m1",96);
+contador("m2",83);
+contador("m3",77);
+contador("m4",91);
+
+/* ========================= */
+/* BARRAS */
+/* ========================= */
+
+setTimeout(()=>{
+
+    document.getElementById("p1").style.width="96%";
+    document.getElementById("p2").style.width="83%";
+    document.getElementById("p3").style.width="77%";
+    document.getElementById("p4").style.width="91%";
+
+},500);
+
+/* ========================= */
+/* PARTICLES */
+/* ========================= */
+
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+class Particle{
+
+    constructor(){
+
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+
+        this.size = Math.random()*3+1;
+
+        this.speedX = Math.random()*1-0.5;
+        this.speedY = Math.random()*1-0.5;
+
+    }
+
+    update(){
+
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if(this.x > canvas.width) this.x = 0;
+        if(this.x < 0) this.x = canvas.width;
+
+        if(this.y > canvas.height) this.y = 0;
+        if(this.y < 0) this.y = canvas.height;
+
+    }
+
+    draw(){
+
+        ctx.fillStyle = "rgba(0,255,136,0.7)";
+
+        ctx.beginPath();
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+        ctx.fill();
+
+    }
+
+}
+
+function initParticles(){
+
+    particles = [];
+
+    for(let i=0;i<150;i++){
+
+        particles.push(new Particle());
+
+    }
+
+}
+
+function connectParticles(){
+
+    for(let a=0;a<particles.length;a++){
+
+        for(let b=a;b<particles.length;b++){
+
+            let dx = particles[a].x - particles[b].x;
+            let dy = particles[a].y - particles[b].y;
+
+            let distance = dx*dx + dy*dy;
+
+            if(distance < 9000){
+
+                ctx.strokeStyle = "rgba(0,255,136,0.08)";
+                ctx.lineWidth = 1;
+
+                ctx.beginPath();
+                ctx.moveTo(particles[a].x,particles[a].y);
+                ctx.lineTo(particles[b].x,particles[b].y);
+                ctx.stroke();
+
+            }
+
+        }
+
+    }
+
+}
+
+function animate(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+
+        p.update();
+        p.draw();
+
+    });
+
+    connectParticles();
+
+    requestAnimationFrame(animate);
+
+}
+
+initParticles();
+animate();
+
+window.addEventListener("resize",()=>{
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    initParticles();
+
+});
+
+</script>
+
+</body>
+</html>
+<footer>
+
+    <h2>🌱 AGRO FORTE</h2>
+
+    <p>
+        Tecnologia • Produção • Natureza • Sustentabilidade
+    </p>
+
+    <br>
+
+    <p style="color:#00ff88; font-weight:bold; font-size:1.1rem;">
+        Desenvolvido por Luis Marcos
+    </p>
+
+</footer>
